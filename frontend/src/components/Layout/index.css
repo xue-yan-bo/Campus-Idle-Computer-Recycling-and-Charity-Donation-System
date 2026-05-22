@@ -1,0 +1,45 @@
+.layout {
+  min-height: 100vh;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  background: #001529;
+}
+
+.logo {
+  color: white;
+  font-size: 18px;
+  font-weight: 600;
+  margin-right: 40px;
+  white-space: nowrap;
+}
+
+.user-info {
+  color: white;
+  cursor: pointer;
+  margin-left: 20px;
+}
+
+.user-info:hover {
+  opacity: 0.8;
+}
+
+.content {
+  padding: 24px;
+  background: #f0f2f5;
+}
+
+.content-wrapper {
+  background: white;
+  padding: 24px;
+  min-height: calc(100vh - 134px);
+  border-radius: 8px;
+}
+
+.footer {
+  text-align: center;
+  background: #f0f2f5;
+}

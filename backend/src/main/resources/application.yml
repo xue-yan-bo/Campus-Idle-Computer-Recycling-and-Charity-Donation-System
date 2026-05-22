@@ -1,0 +1,112 @@
+server:
+  port: 8081
+  servlet:
+    context-path: /api
+
+spring:
+  application:
+    name: campus-computer-recycle
+  
+  # 数据源配置
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/campus_computer_recycle?useUnicode=true&characterEncoding=UTF-8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: root
+    password: xyb123321
+    hikari:
+      minimum-idle: 5
+      maximum-pool-size: 20
+      auto-commit: true
+      idle-timeout: 30000
+      pool-name: ComputerRecycleHikariCP
+      max-lifetime: 1800000
+      connection-timeout: 30000
+  
+  # Redis配置（暂时禁用）
+  redis:
+    host: localhost
+    port: 6379
+    database: 0
+    timeout: 3000
+    lettuce:
+      pool:
+        max-active: 8
+        max-wait: -1ms
+        max-idle: 8
+        min-idle: 0
+  
+  # 文件上传配置
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 10MB
+      max-request-size: 50MB
+  
+  # Jackson配置
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: GMT+8
+    default-property-inclusion: non_null
+
+# MyBatis Plus配置
+mybatis-plus:
+  mapper-locations: classpath*:/mapper/**/*.xml
+  type-aliases-package: com.campus.recycle.entity
+  configuration:
+    map-underscore-to-camel-case: true
+    cache-enabled: false
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      id-type: auto
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+# Swagger配置
+swagger:
+  enable: true
+  application-name: 校园闲置电脑回收与公益捐赠系统
+  application-version: 1.0.0
+  application-description: 系统接口文档
+  try-host: http://localhost:${server.port}${server.servlet.context-path}
+
+# JWT配置
+jwt:
+  secret: campuscomputerrecyclesecretkey2024abcdefghijklmnopqrstuvwxyz
+  expiration: 86400000  # 24小时
+  header: Authorization
+  prefix: Bearer 
+
+# 文件上传配置
+file:
+  upload:
+    path: ./uploads/
+    max-size: 10485760  # 10MB
+    allowed-types: jpg,jpeg,png,gif,bmp
+  upload-dir: ./uploads/
+  access-url: /api/file/
+
+# 日志配置
+logging:
+  level:
+    com.campus.recycle: debug
+    com.baomidou.mybatisplus: debug
+  pattern:
+    console: '%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{50} - %msg%n'
+
+# Actuator & Prometheus配置
+management:
+  endpoints:
+    web:
+      exposure:
+        include: '*'
+  endpoint:
+    health:
+      show-details: always
+  metrics:
+    tags:
+      application: ${spring.application.name}
+    export:
+      prometheus:
+        enabled: true
